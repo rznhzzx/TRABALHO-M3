@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Jogos</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- MELHORIA: Adicionados atributos para controlar o tema (claro/escuro)
+     e a cor do tabuleiro através do JavaScript. -->
+<body data-theme="claro" data-board-color="padrão">
+
+    <header>
+        <h1>Portal</h1>
+    </header>
+
+    <main>
+
+        <section class="jogos">
+
+            <div class="card">
+                <h2>Campo Minado</h2>
+                <p>Encontre todas as casas seguras.</p>
+
+                <button onclick="abrirCampoMinado()">
+                    Jogar
+                </button>
+            </div>
+
+            <!-- Mantido do código base: área reservada para futuros jogos. -->
+            <div class="card desabilitado">
+                <h2>Outros Jogos..</h2>
+                <p>Em breve...</p>
+            </div>
+
+        </section>
+
+        <section id="campoMinado" class="oculto">
+
+            <h2>Campo Minado</h2>
+
+            <p id="mensagem">
+                Clique em uma célula.
+            </p>
+
+            <!-- MELHORIA: Painel de configurações do jogo,
+                 inexistente no código base. -->
+            <div class="painel-configuracoes">
+
+                <!-- MELHORIA: Permite escolher o nível de dificuldade
+                     (Fácil, Normal ou Difícil). -->
+                <label>
+                    Modo:
+                    <select id="modoJogo">
+                        <option value="facil">Fácil</option>
+                        <option value="normal">Normal</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </label>
+
+                <!-- MELHORIA: Permite alternar entre tema claro e escuro. -->
+                <label>
+                    Tema:
+                    <select id="temaJogo">
+                        <option value="claro">Claro</option>
+                        <option value="escuro">Escuro</option>
+                    </select>
+                </label>
+
+                <!-- MELHORIA: Permite personalizar a cor do tabuleiro. -->
+                <label>
+                    Cor do tabuleiro:
+                    <select id="corTabuleiro">
+                        <option value="padrão">Padrão</option>
+                        <option value="verde">Verde</option>
+                        <option value="azul">Azul</option>
+                        <option value="roxo">Roxo</option>
+                    </select>
+                </label>
+
+                <!-- MELHORIA: Botão exibido apenas quando o jogador vence,
+                     incentivando uma nova partida. -->
+                <button id="botaoReiniciar"
+                        onclick="reiniciarJogo()"
+                        style="display:none;">
+                    Jogar Novamente
+                </button>
+
+            </div>
+
+            <!-- Mantido, porém agora o tabuleiro pode mudar
+                 de tamanho conforme a dificuldade escolhida. -->
+            <div id="tabuleiro"></div>
+
+            <!-- MELHORIA: Exibe informações da partida,
+                 como o modo de jogo selecionado. -->
+            <p id="contadorInfo" class="info">
+                Modo atual: Normal • Minas: 1
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
